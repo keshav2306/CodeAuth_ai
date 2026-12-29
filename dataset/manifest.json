@@ -1,0 +1,32 @@
+[
+  {
+    "file": "human_written_1.py",
+    "label": "human",
+    "description": "Informal student marks script with TODO, print debug, short variable names."
+  },
+  {
+    "file": "human_written_2.py",
+    "label": "human",
+    "description": "Pragmatic CSV line parser with FIXME note and informal formatting."
+  },
+  {
+    "file": "ai_generated_1.py",
+    "label": "ai",
+    "description": "Typed, documented score summarizer with structured step comments and error handling."
+  },
+  {
+    "file": "ai_generated_2.py",
+    "label": "ai",
+    "description": "Clean dataclass + InventoryManager class with full docstrings and type hints."
+  },
+  {
+    "file": "mixed_origin_1.py",
+    "label": "mixed",
+    "description": "Typed helper function combined with quick manual human test loop and TODO."
+  },
+  {
+    "file": "mixed_origin_2.py",
+    "label": "mixed",
+    "description": "Structured validator paired with ad-hoc inline demo runner and broad except."
+  }
+]

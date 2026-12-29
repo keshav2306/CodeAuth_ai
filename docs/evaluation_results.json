@@ -1,0 +1,134 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "test_suite": [
+    {
+      "category": "API testing",
+      "test": "Gemini connectivity (gemini-3.5-flash-lite)",
+      "status": "PASS",
+      "detail": "reply='CodeAuth AI Connected Successfully', time=0.97s"
+    },
+    {
+      "category": "Functional testing",
+      "test": "End-to-end analyze_code()",
+      "status": "PASS",
+      "detail": "time=3.71s, quality=100"
+    },
+    {
+      "category": "Input validation",
+      "test": "Empty input rejected cleanly",
+      "status": "PASS",
+      "detail": "Please provide valid Python code."
+    },
+    {
+      "category": "Input validation",
+      "test": "Invalid Python syntax caught with details",
+      "status": "PASS",
+      "detail": "invalid syntax (<unknown>, line 1)"
+    },
+    {
+      "category": "Error handling",
+      "test": "Static analysis survives Gemini failure",
+      "status": "PASS",
+      "detail": "quality=100, local_human_ind=['Informal comments', 'Debug statements', 'Short variable names']"
+    },
+    {
+      "category": "Database testing",
+      "test": "SQLite connect, save, query, load JSON, delete",
+      "status": "PASS",
+      "detail": "saved_id=1"
+    },
+    {
+      "category": "Performance testing",
+      "test": "Large file (2,399 lines / 600 functions)",
+      "status": "PASS",
+      "detail": "time=5.37s, truncated=True"
+    },
+    {
+      "category": "PDF testing",
+      "test": "PDF generated with valid header & size",
+      "status": "PASS",
+      "detail": "size=6618 bytes, saved=docs/sample_report.pdf"
+    },
+    {
+      "category": "UI testing",
+      "test": "Dashboard, Analyze Code, Analysis History render cleanly",
+      "status": "PASS",
+      "detail": "dash=True, analyze=True, run=True, history=True"
+    }
+  ],
+  "dataset_evaluation": [
+    {
+      "file": "human_written_1.py",
+      "expected_label": "human",
+      "human_likelihood": 85,
+      "ai_likelihood": 15,
+      "predicted_classification": "Likely Human-written",
+      "quality_score": 96,
+      "quality_classification": "Excellent",
+      "elapsed_seconds": 1.74,
+      "gemini_status": "Success",
+      "authorship_status": "Success"
+    },
+    {
+      "file": "human_written_2.py",
+      "expected_label": "human",
+      "human_likelihood": 85,
+      "ai_likelihood": 15,
+      "predicted_classification": "Likely Human-written",
+      "quality_score": 100,
+      "quality_classification": "Excellent",
+      "elapsed_seconds": 3.76,
+      "gemini_status": "Success",
+      "authorship_status": "Success"
+    },
+    {
+      "file": "ai_generated_1.py",
+      "expected_label": "ai",
+      "human_likelihood": 25,
+      "ai_likelihood": 75,
+      "predicted_classification": "Likely AI-generated",
+      "quality_score": 99,
+      "quality_classification": "Excellent",
+      "elapsed_seconds": 4.33,
+      "gemini_status": "Success",
+      "authorship_status": "Success"
+    },
+    {
+      "file": "ai_generated_2.py",
+      "expected_label": "ai",
+      "human_likelihood": 20,
+      "ai_likelihood": 80,
+      "predicted_classification": "Likely AI-generated",
+      "quality_score": 100,
+      "quality_classification": "Excellent",
+      "elapsed_seconds": 3.72,
+      "gemini_status": "Success",
+      "authorship_status": "Success"
+    },
+    {
+      "file": "mixed_origin_1.py",
+      "expected_label": "mixed",
+      "human_likelihood": 60,
+      "ai_likelihood": 40,
+      "predicted_classification": "Mixed / Uncertain",
+      "quality_score": 96,
+      "quality_classification": "Excellent",
+      "elapsed_seconds": 2.12,
+      "gemini_status": "Success",
+      "authorship_status": "Success"
+    },
+    {
+      "file": "mixed_origin_2.py",
+      "expected_label": "mixed",
+      "human_likelihood": 50,
+      "ai_likelihood": 50,
+      "predicted_classification": "Mixed / Uncertain",
+      "quality_score": 94,
+      "quality_classification": "Excellent",
+      "elapsed_seconds": 1.89,
+      "gemini_status": "Success",
+      "authorship_status": "Failed"
+    }
+  ],
+  "disclaimer": "Evaluation covers 6 representative samples for behavioral demonstration, not statistical accuracy proof."
+}
